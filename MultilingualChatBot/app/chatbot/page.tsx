@@ -78,27 +78,37 @@ export default function App() {
       setLoading(false);
     }
   };
-
   return (
-    <div className="h-screen w-screen flex items-center justify-center bg-gradient-to-r from-blue-50 to-gray-100 p-4">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl flex flex-col overflow-hidden">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-2 sm:p-4">
+      <div className="w-full sm:max-w-4xl bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-white/20">
+        
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-5 flex flex-col rounded-t-3xl">
-          <div className="text-2xl font-bold">SchemesConnect</div>
-          <div className="text-sm font-light text-blue-100 mt-1">
-            Your one-stop portal for government schemes & citizen services
+        <div className="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white px-4 sm:px-6 py-6 sm:py-8 flex flex-col overflow-hidden">
+          <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+          <div className="relative z-10">
+            <div className="text-2xl sm:text-3xl font-black tracking-tight">
+              SchemesConnect
+            </div>
+            <div className="text-xs sm:text-sm font-medium text-white/90 mt-2 flex items-center gap-2">
+              <span className="inline-block w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+              Your one-stop portal for government schemes & citizen services
+            </div>
           </div>
+          <div className="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+          <div className="absolute -left-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
         </div>
 
-        {/* Common Questions */}
-        <div className="p-4 bg-gray-50 border-b flex flex-wrap gap-3">
+        {/* Common Questions Toolbar */}
+        <div className="p-3 sm:p-4 bg-gradient-to-r from-gray-50 to-gray-100/50 border-b border-gray-200/50 flex flex-wrap gap-2 sm:gap-3 justify-center sm:justify-start">
           {COMMON_QUESTIONS.map((q, i) => (
             <button
               key={i}
               onClick={() => send(q)}
-              className="px-5 py-2 bg-blue-100 text-blue-800 rounded-full font-medium hover:bg-blue-200 transition-all duration-200 shadow-sm"
+              className="group relative px-4 sm:px-6 py-2 sm:py-2.5 bg-white text-indigo-700 text-[10px] sm:text-sm rounded-full font-semibold hover:bg-indigo-600 hover:text-white transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 border border-indigo-200"
             >
-              {q}
+              <span className="relative z-10">{q}</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <span className="absolute inset-0 rounded-full bg-white opacity-100 group-hover:opacity-0 transition-opacity duration-300"></span>
             </button>
           ))}
         </div>
@@ -106,39 +116,39 @@ export default function App() {
         {/* Messages */}
         <div
           ref={listRef}
-          className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50"
-          style={{ minHeight: "550px" }}
+          className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-3 sm:space-y-4 bg-gradient-to-b from-gray-50/50 to-white/50"
+          style={{ minHeight: "400px" }}
         >
           {messages.map((msg, i) => (
             <div
               key={i}
-              className={`flex items-start gap-3 ${
+              className={`flex items-start gap-2 sm:gap-3 ${
                 msg.role === "user" ? "justify-end" : "justify-start"
-              }`}
+              } animate-fadeIn`}
             >
-              {/* Assistant Avatar */}
               {msg.role === "assistant" && (
-                <div className="flex-shrink-0 text-2xl">
-                  <FaRobot className="text-gray-600" />
+                <div className="flex-shrink-0 text-xl sm:text-2xl bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-2xl shadow-lg">
+                  <FaRobot className="text-white" />
                 </div>
               )}
 
-              {/* Message Bubble */}
               <div
-                className={`px-5 py-3 rounded-3xl max-w-[75%] break-words shadow-md ${
+                className={`px-4 sm:px-5 py-3 sm:py-4 rounded-3xl max-w-[85%] sm:max-w-[75%] break-words text-xs sm:text-base shadow-lg transition-all duration-300 hover:shadow-xl ${
                   msg.role === "user"
-                    ? "bg-blue-600 text-white rounded-br-none"
-                    : "bg-gradient-to-r from-gray-100 to-gray-200 text-gray-900 rounded-bl-none"
+                    ? "bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-br-md border border-indigo-400/30"
+                    : "bg-white text-gray-800 rounded-bl-md border border-gray-200/50"
                 }`}
               >
                 {msg.content}
+
                 {msg.sources && msg.sources.length > 0 && (
-                  <div className="mt-2 text-xs text-gray-700 flex flex-wrap gap-1">
+                  <div className="mt-3 pt-3 border-t border-gray-300/30 text-[9px] sm:text-xs text-gray-600 flex flex-wrap gap-1.5">
                     {msg.sources.map((s, j) => (
                       <span
                         key={j}
-                        className="inline-block px-2 py-0.5 bg-gray-300 rounded-full text-gray-800"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 rounded-full font-medium border border-indigo-200/50"
                       >
+                        <span className="w-1 h-1 bg-indigo-500 rounded-full"></span>
                         {s}
                       </span>
                     ))}
@@ -146,63 +156,87 @@ export default function App() {
                 )}
               </div>
 
-              {/* User Avatar */}
               {msg.role === "user" && (
-                <div className="flex-shrink-0 text-2xl">
-                  <FaUserCircle className="text-blue-600" />
+                <div className="flex-shrink-0 text-xl sm:text-2xl bg-gradient-to-br from-pink-500 to-purple-600 p-2 rounded-2xl shadow-lg">
+                  <FaUserCircle className="text-white" />
                 </div>
               )}
             </div>
           ))}
 
-          {/* Typing Indicator */}
           {loading && (
-            <div className="flex items-center gap-3 justify-start">
-              <FaRobot className="text-gray-600 text-2xl" />
-              <div className="flex space-x-1">
-                <span className="w-2 h-2 bg-gray-600 rounded-full animate-bounce"></span>
-                <span className="w-2 h-2 bg-gray-600 rounded-full animate-bounce delay-150"></span>
-                <span className="w-2 h-2 bg-gray-600 rounded-full animate-bounce delay-300"></span>
+            <div className="flex items-center gap-2 sm:gap-3 justify-start animate-fadeIn">
+              <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-2xl shadow-lg">
+                <FaRobot className="text-white text-xl sm:text-2xl" />
+              </div>
+              <div className="flex space-x-1.5 bg-white px-4 py-3 rounded-3xl shadow-lg border border-gray-200/50">
+                <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full animate-bounce"></span>
+                <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-bounce" style={{animationDelay: '0.15s'}}></span>
+                <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 bg-gradient-to-r from-pink-500 to-indigo-500 rounded-full animate-bounce" style={{animationDelay: '0.3s'}}></span>
               </div>
             </div>
           )}
         </div>
 
         {/* Input */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (canSend) send();
-          }}
-          className="flex p-4 border-t bg-white items-center gap-3"
-        >
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            rows={1}
-            placeholder="Type a message..."
-            className="flex-1 resize-none border border-gray-300 rounded-2xl p-4 focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
+        <div className="p-3 sm:p-4 border-t border-gray-200/50 bg-white/80 backdrop-blur-sm">
+          <div className="flex items-center gap-2 sm:gap-3 bg-gray-50/50 rounded-3xl p-2 sm:p-2 border border-gray-200/50 shadow-inner">
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              rows={1}
+              placeholder="Type a message..."
+              className="flex-1 resize-none bg-transparent rounded-2xl px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-base focus:outline-none placeholder:text-gray-400"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  if (canSend) send();
+                }
+              }}
+            />
+            <button
+              type="submit"
+              disabled={!canSend}
+              onClick={(e) => {
                 e.preventDefault();
                 if (canSend) send();
-              }
-            }}
-          />
-          <button
-            type="submit"
-            disabled={!canSend}
-            className="px-6 py-3 rounded-2xl bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-50 transition-all"
-          >
-            Send
-          </button>
-        </form>
+              }}
+              className="px-4 sm:px-8 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white text-xs sm:text-base font-bold hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg"
+            >
+              Send
+            </button>
+          </div>
+        </div>
 
         {/* Disclaimer */}
-        <div className="text-xs text-gray-400 text-center py-2">
+        <div className="text-[8px] sm:text-xs text-gray-500 text-center py-2 sm:py-3 bg-gradient-to-r from-gray-50/50 to-white/50 border-t border-gray-100">
           *SchemesConnect assistant may make mistakes. Always verify important information.
         </div>
+
       </div>
+
+      <style jsx>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out;
+        }
+        .bg-grid-pattern {
+          background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+          background-size: 20px 20px;
+        }
+      `}</style>
     </div>
   );
+
 }
